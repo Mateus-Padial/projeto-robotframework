@@ -45,6 +45,29 @@ Clicar no botão de pesquisa
 verificar que os resultados da pesquisa são exibidos corretamente
     Page Should Contain    ${produto_pesquisa}
 
+verificar se o produto "${produto}" está listado nos resultados da pesquisa
+    Wait Until Page Contains    ${produto}    timeout=10s
+    Wait Until Element Is Visible    ${resultado_produto_xbox_series_s}    timeout=10s
+
+Adicionar produto "${produto}" no carrinho de compras
+    Wait Until Page Contains    ${produto}    timeout=10s
+    Click Element    ${resultado_produto_xbox_series_s}
+    Wait Until Element Is Visible    ${botao_adicionar_carrinho}    timeout=10s
+    Click Button    ${botao_adicionar_carrinho}
+
+verificar se o produto "${produto}" foi adicionado com sucesso
+    Wait Until Page Contains    Adicionado ao carrinho    timeout=10s
+    Click Element    ${icone_carrinho}
+    Wait Until Page Contains    ${produto}    timeout=10s
+
+Remover produto "${produto}" do carrinho de compras
+    Wait Until Page Contains    ${produto}    timeout=10s
+    Wait Until Element Is Visible    ${botao_remover_xbox_series_s}    timeout=10s
+    Click Element    ${botao_remover_xbox_series_s}
+
+verificar se o carrinho fica vazio
+    Wait Until Page Contains    removido de Carrinho de compras.    timeout=10s
+
 
 #GHERKIN STEPS DEFINITIONS
 

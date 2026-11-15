@@ -1,6 +1,6 @@
 # Projeto de automação de testes da Amazon
 
-Projeto de testes web automatizados para o site [Amazon Brasil](https://www.amazon.com.br/), desenvolvido com Robot Framework e SeleniumLibrary. Os cenários cobrem a navegação até a área de Games e a pesquisa de produtos.
+Projeto de testes web automatizados para o site [Amazon Brasil](https://www.amazon.com.br/), desenvolvido com Robot Framework e SeleniumLibrary. Os cenários cobrem a navegação até a área de Games, a pesquisa de produtos e operações no carrinho de compras.
 
 ## Tecnologias
 
@@ -15,7 +15,7 @@ Projeto de testes web automatizados para o site [Amazon Brasil](https://www.amaz
 | `tests/` | Suites de testes Robot Framework. |
 | `resources/` | Keywords e recursos compartilhados pelas suites. |
 | `resources/pages/` | Page Objects e locators das páginas. |
-| `resultados/` | Relatórios e resultados de execuções anteriores. |
+| `result/` | Evidências da execução mais recente: relatório, log, XML e screenshots. |
 | `.vscode/` | Configurações locais do VS Code. |
 
 ### Suites e resources
@@ -66,23 +66,23 @@ A suite BDD usa steps em português — por exemplo, `Dado`, `Quando`, `Então` 
 
 - Acesso à área de Games e verificação do conteúdo apresentado.
 - Pesquisa do produto `Xbox Series S` e verificação dos resultados.
+- Adição do produto `Console Xbox Series S` ao carrinho (`adicionar_carrinho`).
+- Remoção do produto do carrinho e verificação de que ele ficou vazio (`remover_carrinho`).
 
-Os testes estão organizados com as tags `Menus` e `Pesquisa`. O navegador é aberto no setup de cada teste e fechado no teardown.
+Os testes estão organizados com as tags `Menus`, `Pesquisa`, `adicionar_carrinho` e `remover_carrinho`. O navegador é aberto no setup de cada teste e fechado no teardown.
 
 ## Como executar
 
-Instale o Robot Framework, a SeleniumLibrary e tenha o Chrome disponível. Com o RobotCode configurado no ambiente do projeto, execute a suite desejada:
+Instale o Robot Framework, a SeleniumLibrary e tenha o Chrome disponível. Com o ambiente Python do projeto ativado, execute a partir da raiz:
 
 ```powershell
-robotcode robot tests/
+.\run_tests.ps1
 ```
 
-Para executar somente um grupo de cenários por tag, por exemplo:
+O script remove as evidências geradas anteriormente em `result/` antes de cada execução e grava ali os novos `output.xml`, `log.html`, `report.html` e screenshots. Argumentos do Robot Framework podem ser passados ao script, por exemplo:
 
 ```powershell
-robotcode robot -i Pesquisa tests/
+.\run_tests.ps1 --include Pesquisa
 ```
 
-Para executar uma suite específica, filtre pelo nome completo dela com `-bl`, conforme o longname listado por `robotcode discover tests`.
-
-Os testes acessam o site real; a execução depende da disponibilidade da Amazon e pode ser afetada por mudanças na página, conteúdo regional ou mecanismos anti-automação. Os relatórios e screenshots já existentes foram mantidos no lugar para preservar os resultados anteriores.
+Os testes acessam o site real; a execução depende da disponibilidade da Amazon e pode ser afetada por mudanças na página, conteúdo regional ou mecanismos anti-automação.
